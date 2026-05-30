@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-pkgdex-packages"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "pkgdex package search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-pkgdex-packages"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "pkgdex.package/list",
+  "pkgdex.package/get",
+  "pkgdex.package/schema",
+  "health/check",
+]
+subject_kinds = ["pkgdex.package"]
+
+[[env]]
+key = "PKGDEX_API_URL"
+description = "Optional pkgdex API base URL. Defaults to https://pkgdex.org/api."
+required = false
+
+[[env]]
+key = "PKGDEX_QUERY"
+description = "Optional package search query. Defaults to nginx."
+required = false
+
+[[env]]
+key = "PKGDEX_SCOPE"
+description = "Optional search scope: name, summary, files, provides, or requires."
+required = false
+
+[[env]]
+key = "PKGDEX_DISTRO"
+description = "Optional local distro filter such as Fedora, Debian, or openSUSE."
+required = false
+
+[[env]]
+key = "PKGDEX_REPOSITORY"
+description = "Optional local repository name filter."
+required = false
+
+[[env]]
+key = "PKGDEX_ARCH"
+description = "Optional local architecture filter such as x86_64 or noarch."
+required = false
+
+[[env]]
+key = "PKGDEX_LICENSE"
+description = "Optional local license filter such as MIT or GPL."
+required = false
+
+[[env]]
+key = "PKGDEX_LOCAL_QUERY"
+description = "Optional local text query applied after fetch."
+required = false
+
+[[env]]
+key = "PKGDEX_LIMIT"
+description = "Optional maximum package count from 1 to 250. Defaults to 50."
+required = false
